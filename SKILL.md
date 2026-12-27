@@ -15,6 +15,8 @@ Ask the user which mode they want at kickoff:
 
 ## 2. Deterministic CLI Workflow
 
+Research and cross-check outside sources (such as **FamilySearch**, **Find A Grave**, state vital records/death certificates, census records, and open-web historical archives) to fill missing dates, places, relatives, and photos—recording every citation in `familytree.json`.
+
 Invoke the bundled Python 3 stdlib scripts from the skill root:
 
 ```bash

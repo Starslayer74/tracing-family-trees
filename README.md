@@ -35,6 +35,12 @@ git clone https://github.com/Starslayer74/tracing-family-trees.git ~/.gemini/con
 
 ---
 
+## Multi-Source Research
+
+Rather than trusting a single family tree, the workflow researches and cross-checks across outside records—including **FamilySearch**, **Find A Grave**, state vital records and death certificates, census records, and open-web historical archives—to fill in missing dates, places, relatives, and headstone or portrait photos, logging every citation in `familytree.json` and `photo_sources.csv`.
+
+---
+
 ## Two User-Chosen Modes
 
 1. **Mode A — GEDCOM Export (Default / Safe):**
