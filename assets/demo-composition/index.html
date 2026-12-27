@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0b1120;
+        --surface: #131c31;
+        --surface-2: #1b2742;
+        --border: #2c3c5e;
+        --ink: #f8fafc;
+        --muted: #cbd5e1;
+        --gold: #fbbf24;
+        --rose: #fb7185;
+        --rose-bg: #3b1222;
+        --emerald: #34d399;
+        --emerald-bg: #0f2f28;
+        --font-display: "Inter", "Segoe UI", sans-serif;
+        --font-mono: "JetBrains Mono", "Consolas", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--ground);
+        color: var(--ink);
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        background: radial-gradient(circle at 80% 15%, #172554 0%, var(--ground) 62%);
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        padding: 96px 120px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 24px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        border: 2px solid var(--border);
+        color: var(--gold);
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        width: fit-content;
+        margin-bottom: 36px;
+      }
+      .hero-title {
+        font-size: 92px;
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        max-width: 1500px;
+      }
+      .hero-sub {
+        margin-top: 32px;
+        font-size: 40px;
+        color: var(--muted);
+        max-width: 1320px;
+        line-height: 1.4;
+      }
+      .accent-gold {
+        color: var(--gold);
+      }
+      .accent-emerald {
+        color: var(--emerald);
+      }
+      .accent-rose {
+        color: var(--rose);
+      }
+      .terminal {
+        background: #070b14;
+        border: 2px solid var(--border);
+        border-radius: 24px;
+        padding: 44px 52px;
+        font-family: var(--font-mono);
+        font-size: 32px;
+        line-height: 1.7;
+        color: var(--ink);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+      }
+      .term-dim {
+        color: #94a3b8;
+      }
+      .term-cmd {
+        color: var(--gold);
+      }
+      .term-ok {
+        color: var(--emerald);
+      }
+      .term-warn {
+        color: var(--rose);
+      }
+      .card-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+        margin-top: 32px;
+      }
+      .card {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: 24px;
+        padding: 40px 44px;
+      }
+      .card-conflict {
+        border-color: var(--rose);
+        background: linear-gradient(180deg, var(--rose-bg) 0%, var(--surface) 100%);
+      }
+      .card-approved {
+        border-color: var(--emerald);
+        background: linear-gradient(180deg, var(--emerald-bg) 0%, var(--surface) 100%);
+      }
+      .card-label {
+        font-size: 28px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      .card-value {
+        font-size: 68px;
+        font-weight: 800;
+        color: var(--ink);
+        margin-bottom: 14px;
+      }
+      .card-source {
+        font-size: 30px;
+        color: var(--muted);
+      }
+      .banner {
+        margin-top: 36px;
+        padding: 28px 36px;
+        border-radius: 18px;
+        font-size: 32px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .banner-blocked {
+        background: var(--rose-bg);
+        border: 2px solid var(--rose);
+        color: #ffe4e6;
+      }
+      .banner-approved {
+        background: var(--emerald-bg);
+        border: 2px solid var(--emerald);
+        color: #d1fae5;
+      }
+      .option-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        margin-top: 28px;
+      }
+      .option-row {
+        padding: 24px 32px;
+        border-radius: 16px;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        font-size: 30px;
+        color: var(--ink);
+      }
+      .option-row.selected {
+        background: var(--emerald-bg);
+        border-color: var(--emerald);
+        font-weight: 700;
+      }
+      .footer-bar {
+        position: absolute;
+        left: 120px;
+        right: 120px;
+        bottom: 48px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 28px;
+        color: #94a3b8;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="18"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Scene 1: Hook (0s - 3.5s) -->
+      <section id="scene-1" class="scene clip" data-start="0" data-duration="3.5" data-track-index="0">
+        <div class="pill">tracing-family-trees</div>
+        <h1 class="hero-title">
+          AI that guesses your family tree?<br />
+          <span class="accent-gold">Never.</span>
+        </h1>
+        <p class="hero-sub">
+          Human-in-the-loop genealogy. <strong style="color: #ffffff;">Every final decision is yours.</strong>
+        </p>
+      </section>
+
+      <!-- Scene 2: Deterministic Audit (3.5s - 7.5s) -->
+      <section id="scene-2" class="scene clip" data-start="3.5" data-duration="4.0" data-track-index="1">
+        <div class="pill">Step 1 — Import &amp; Local Audit</div>
+        <div class="terminal">
+          <div id="term-1"><span class="term-dim">$</span> <span class="term-cmd">python scripts/tree_tool.py import-ged family.ged --workspace ./tree</span></div>
+          <div id="term-2"><span class="term-ok">Imported 363 people and 118 families into familytree.json</span></div>
+          <div id="term-3" style="margin-top: 18px;"><span class="term-dim">$</span> <span class="term-cmd">python scripts/tree_tool.py audit --workspace ./tree</span></div>
+          <div id="term-4"><span class="term-warn">Flagged [C1] Disputed Birth Year — Winnie Fidelia Gillespie (I14)</span></div>
+          <div id="term-5"><span class="term-dim">Generated DECISIONS_NEEDED.md — waiting for human review.</span></div>
+        </div>
+      </section>
+
+      <!-- Scene 3: Disputed Fact Side-by-Side (7.5s - 13.0s) -->
+      <section id="scene-3" class="scene clip" data-start="7.5" data-duration="5.5" data-track-index="2">
+        <div class="pill">[C1] Disputed Fact Caught</div>
+        <h2 style="font-size: 52px; font-weight: 800;">Winnie Fidelia Gillespie (I14) — Birth Year</h2>
+        <div class="card-grid">
+          <div id="card-left" class="card">
+            <div class="card-label">Current Tree Value</div>
+            <div class="card-value">1898</div>
+            <div class="card-source">Source: 1910 US Federal Census</div>
+          </div>
+          <div id="card-right" class="card card-conflict">
+            <div class="card-label" style="color: #fda4af;">Conflicting Record Found</div>
+            <div class="card-value">1896</div>
+            <div class="card-source">Source: WV Death Certificate #4412</div>
+          </div>
+        </div>
+        <div id="paused-banner" class="banner banner-blocked">
+          <span>Export &amp; edits paused at DECISIONS_NEEDED.md</span>
+          <span>User approval required</span>
+        </div>
+      </section>
+
+      <!-- Scene 4: User Approves & Exports (13.0s - 18.0s) -->
+      <section id="scene-4" class="scene clip" data-start="13.0" data-duration="5.0" data-track-index="3">
+        <div class="pill" style="color: var(--emerald);">Step 2 — Your Choice Is Final</div>
+        <h2 style="font-size: 48px; font-weight: 800;">You choose how to resolve [C1]:</h2>
+        <div class="option-list">
+          <div class="option-row">(1) Keep current value (1898)</div>
+          <div class="option-row selected">(3) Set primary + preserve alternate claim in a dated note — APPROVED</div>
+        </div>
+        <div class="banner banner-approved">
+          <span>validated.ged exported (or Browser Assist applied)</span>
+          <span>Antigravity &amp; Claude Code • MIT</span>
+        </div>
+      </section>
+
+      <div class="footer-bar">
+        <span>tracing-family-trees • 100% local familytree.json &amp; GEDCOM</span>
+        <span>Zero silent edits</span>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // Scene 1: 0s -> 3.5s
+      tl.fromTo("#scene-1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0);
+      tl.to("#scene-1", { opacity: 0, y: -16, duration: 0.25, ease: "power2.in" }, 3.25);
+
+      // Scene 2: 3.5s -> 7.5s
+      tl.fromTo("#scene-2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 3.5);
+      tl.fromTo("#term-2", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25 }, 4.2);
+      tl.fromTo("#term-3", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25 }, 4.9);
+      tl.fromTo("#term-4", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25 }, 5.6);
+      tl.fromTo("#term-5", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.25 }, 6.1);
+      tl.to("#scene-2", { opacity: 0, y: -16, duration: 0.25, ease: "power2.in" }, 7.25);
+
+      // Scene 3: 7.5s -> 13.0s
+      tl.fromTo("#scene-3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 7.5);
+      tl.fromTo("#card-right", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, 8.6);
+      tl.fromTo("#paused-banner", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 9.8);
+      tl.to("#scene-3", { opacity: 0, y: -16, duration: 0.25, ease: "power2.in" }, 12.75);
+
+      // Scene 4: 13.0s -> 18.0s
+      tl.fromTo("#scene-4", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 13.0);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+assets/demo-composition/node_modules/
+assets/demo-composition/.hyperframes/
+assets/demo-composition/package-lock.json
