@@ -1,0 +1,16 @@
+{
+  "name": "tracing-family-trees",
+  "version": "1.0.0",
+  "description": "Open-source, human-in-the-loop genealogy research, GEDCOM auditing, disputed-fact presentation, and photo staging skill for Antigravity and Claude Code.",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "claude-skills",
+    "antigravity",
+    "genealogy",
+    "gedcom"
+  ],
+  "skills": [
+    "./"
+  ]
+}
