@@ -21,14 +21,14 @@ Genealogy research is full of tedious cross-checking—and AI tools that silentl
 
 ### Claude Code
 ```bash
-npx skills add <your-username>/tracing-family-trees
+npx skills add Starslayer74/tracing-family-trees
 ```
 Or copy/clone into `~/.claude/skills/tracing-family-trees` (includes `.claude-plugin/plugin.json` for plugin installs).
 
 ### Antigravity
 Clone or copy into your global skills folder:
 ```bash
-git clone https://github.com/<your-username>/tracing-family-trees.git ~/.gemini/config/skills/tracing-family-trees
+git clone https://github.com/Starslayer74/tracing-family-trees.git ~/.gemini/config/skills/tracing-family-trees
 ```
 
 **Requirements:** Python 3.10+ only (zero third-party `pip` dependencies).
